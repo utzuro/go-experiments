@@ -10,7 +10,11 @@ import (
 )
 
 func main() {
-	conf := rtc.Configuration{}
+	conf := rtc.Configuration{
+		ICEServers: []rtc.ICEServer{
+			{URLs: []string{"stun:stun.l.google.com:19302"}},
+		},
+	}
 	peer, err := rtc.NewPeerConnection(conf)
 	if err != nil {
 		log.Fatalf("Failed to create PeerConnection: %v", err)
